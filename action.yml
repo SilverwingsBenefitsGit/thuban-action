@@ -1,0 +1,30 @@
+name: 'Thuban AI Code Verification'
+description: 'Scan PRs for security issues, AI hallucinations, dead code, and quality problems. Auto-fix and comment results.'
+author: 'Thuban'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  github-token:
+    description: 'GitHub token for PR comments and creating fix PRs'
+    required: true
+    default: '${{ github.token }}'
+  threshold:
+    description: 'Minimum trust score to pass (0-100)'
+    required: false
+    default: '60'
+  auto-fix:
+    description: 'Create a fix PR with auto-fixable issues resolved'
+    required: false
+    default: 'false'
+  comment:
+    description: 'Post scan results as PR comment'
+    required: false
+    default: 'true'
+  fail-on-critical:
+    description: 'Fail the check if critical issues are found'
+    required: false
+    default: 'true'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
